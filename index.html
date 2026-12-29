@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Don Market</title>
+<meta name="claude:search" content="Don Market is a simple online shop for watches, perfumes, wrist beads and waist beads. Visitors filter products, add them to a cart and send the order on WhatsApp. A bright market-stall look in green and yellow with a beaded stripe.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gate"><div class="card"><div class="side"><span class="big">⌚ 🕶️ 📿</span><h2>Don Market</h2><p>Watches, scents and beads, ordered in minutes.</p></div>
+<div><h2>Create your account</h2><p>Sign up or log in with your Gmail to shop and place orders.</p><fieldset><legend>How should we address you?</legend><label><input type="radio" name="t" value="Mr">Mr</label><label><input type="radio" name="t" value="Mrs">Mrs</label><label><input type="radio" name="t" value="Miss">Miss</label></fieldset><button id="go"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="20" height="20" style="vertical-align:-4px;margin-right:10px">Continue with Google</button><p id="err" role="alert"></p><p>Use your Gmail account. No new password needed.</p></div></div></div>
+<header><span class="logo">Don Market</span><nav><a href="#shop">Shop</a><a href="#how">How to order</a><a href="#about">About us</a><a href="#contact">Contact</a></nav><button id="gofav" aria-label="My favourites" style="margin-left:auto">❤️ <span id="favn">0</span></button><button id="out">Sign out</button><button class="sun" id="open">Cart (0)</button></header>
+<main>
+<p id="hello"></p>
+<section class="hero"><div><h1>Watches, scents and beads, ordered in minutes.</h1>
+<p>Pick what you like, then send your order to us on WhatsApp.</p><a class="btn sun" href="#shop">Shop now</a> <button id="surprise">Surprise me</button></div><img class="slide" id="slide" alt="Featured product"></section>
+<div class="beads"></div>
+<div class="steps" id="how"><div><strong>1. Choose your items</strong><p>Add what you like to your cart and see your total.</p></div><div><strong>2. Enter your details</strong><p>Tell us your name, address and phone number.</p></div><div><strong>3. Send on WhatsApp</strong><p>Your order arrives as a ready-written message.</p></div></div>
+<h2 id="shop">Our products</h2>
+<input id="q" type="search" placeholder="Search products, e.g. perfume" aria-label="Search products" style="margin:0 0 14px">
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+<dialog id="favs"><h2>❤️ My favourites</h2><p>Check what you saved, then add it to your cart when you're ready.</p><div id="favlist"></div><p style="margin-top:12px"><button id="addall">Add all to cart</button></p><button class="sun x" data-shut="1">Keep shopping</button></dialog>
+<dialog id="cart">
+<h2>Your cart</h2>
+<div id="lines"></div>
+<input id="name" placeholder="Your name" aria-label="Your name">
+<textarea id="addr" rows="2" placeholder="Delivery address and phone number" aria-label="Delivery address and phone number"></textarea>
+<a class="btn" id="send" target="_blank" rel="noopener">Order on WhatsApp</a>
+<p id="msg" role="status"></p>
+<button class="sun x" data-shut="1">Keep shopping</button></dialog>
+<section id="about" style="margin-top:48px"><h2>About Don Market</h2><p style="max-width:65ch">Don Market is an online shop for watches, perfumes, wrist beads and waist beads. You choose your items here and confirm your order with us directly on WhatsApp.</p></section>
+<section id="contact" style="margin-top:32px"><h2>Contact us</h2><p>Phone and WhatsApp: <a href="tel:08163372675" style="color:inherit">08163372675</a></p><p>Have a question about a product or an order? Send us a message.</p><p style="margin-top:12px"><a class="btn" id="chat" href="https://wa.me/?text=Hello%20Don%20Market" target="_blank" rel="noopener">Chat on WhatsApp</a></p></section>
+</main>
+<footer>© 2026 Don Market</footer>
+<dialog id="view"></dialog><div id="toast" role="status"></div>
+<script src="app.js"></script>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
