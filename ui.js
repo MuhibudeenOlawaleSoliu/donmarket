@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id),head=document.querySelector("body>header
 head.append($("q"));
 const trust=document.createElement("div");trust.className="trust";trust.innerHTML="<span>✓ Secure Google sign-in</span><span>✓ Order on WhatsApp</span>";
 const cats=document.createElement("div");cats.id="cats";
-cats.innerHTML=[...new Set(P.map(p=>p.c))].map(c=>{const p=P.find(x=>x.c===c);return `<button data-cat="${c}"><i ${p.i?`style="background-image:url('${p.i}')"`:""}>${p.i?"":p.e}</i>${c}</button>`}).join("");
+cats.innerHTML=[...new Set(P.filter(p=>!p.h).map(p=>p.c))].map(c=>{const p=P.find(x=>x.c===c);return `<button data-cat="${c}"><i ${p.i?`style="background-image:url('${p.i}')"`:""}>${p.i?"":p.e}</i>${c}</button>`}).join("");
 main.prepend($("filters"),trust,cats);
 main.insertBefore($("how"),$("about"));
 const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -19,7 +19,7 @@ document.body.insertAdjacentHTML("beforeend",`<nav id="tabs">
 <button class="row link" data-go="contact">Contact us <span>›</span></button>
 <button class="row link" data-go="out">Sign out <span>›</span></button>
 <button class="sun x" data-shut="1">Keep shopping</button></dialog>
-<div id="loader" hidden role="status"><div><img src="logo.png" alt=""></div><strong>Setting up your shop…</strong></div>`);
+<div id="loader" hidden role="status"><div><img src="images/logo.png" alt=""></div><strong>Setting up your shop…</strong></div>`);
 $("you").style.cssText="border-radius:20px";
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const {cat:c,tab,go}=b.dataset;
 if(c){cat=c;draw();$("grid").scrollIntoView({block:"center"})}
@@ -35,7 +35,7 @@ let t;new MutationObserver(()=>{clearTimeout(t);$("loader").hidden=!$("gate").hi
 // Category view and sign-out confirmation
 (()=>{
 const $=id=>document.getElementById(id);
-document.body.insertAdjacentHTML("beforeend",`<dialog id="catbox"><h2>Categories</h2>${["All",...new Set(P.map(p=>p.c))].map(c=>`<button class="row link" data-cat="${c}">${c} <span>›</span></button>`).join("")}</dialog>
+document.body.insertAdjacentHTML("beforeend",`<dialog id="catbox"><h2>Categories</h2>${["All",...new Set(P.filter(p=>!p.h).map(p=>p.c))].map(c=>`<button class="row link" data-cat="${c}">${c} <span>›</span></button>`).join("")}</dialog>
 <dialog id="ask"><h2>Sign out?</h2><p>Are you sure you want to sign out?</p><button data-shut="1">Stay signed in</button><button class="sun" id="yes">Yes, sign out</button></dialog>`);
 let sure=false;
 // runs before the sign-out button's own action

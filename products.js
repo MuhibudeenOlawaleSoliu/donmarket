@@ -1,0 +1,47 @@
+// Products. To change a price, edit the number.
+(()=>{
+const $=id=>document.getElementById(id),img=n=>`images/${n}.jpg`;
+// old entries replaced by the ones below (kept in place so saved carts stay correct)
+P.forEach(p=>{if(["White Arabic dial watch","Geneva black watch, red markers","All-black steel-style watch","Perfumes","Wrist beads","Waist beads"].includes(p.n)){p.h=p.x=1;p.p=0}});
+const one=(n,c,p,f,d)=>P.push({n,c,p,d,i:img(f)});
+const group=(t,c,p,list,d,cover)=>{const g=P.length;list.forEach(([label,f],k)=>P.push({n:`${t} (${label})`,label,c,p,d,g,t,i:typeof f==="object"?f.i:img(f),h:k?1:0}));
+P[g].s=list.map(x=>x[0]).join(" ");if(cover)P[g].cover=img(cover)};
+group("Don Royale watch","Classic",7500,[["Black and red","w-red"],["Navy Arabic","w-navy"],["All black","w-black"],["Black Arabic","w-barabic"],["White Arabic","w-white"]]);
+const bead="Original, waterproof beads.";
+one("Harmony Yin-Yang bead set","Beads",5000,"b-yinyang",bead);
+one("Royal Lava Crown beads","Beads",5000,"b-crown",bead);
+one("Midnight Twist beads","Beads",5000,"b-twist",bead);
+one("Golden Cube beads","Beads",5000,"b-gold",bead);
+group("Afnan 9pm","Perfumes",23000,[["Original","9pm-original"],["Rebel","9pm-rebel"],["Elixir","9pm-elixir"],["Night Out","9pm-night"]],"","9pm-all");
+one("Al-Rehab Choco Musk 50ml","Perfumes",5500,"choco");
+one("Kaly perfume + Pinky Crush body mist","Perfumes",13000,"kaly");
+one("Rave NOW Women perfume","Perfumes",28000,"now");
+one("Lattafa Yara perfume 100ml","Perfumes",30000,"yara");
+one("Chocolate set: Confetti spray, mist and Choco Musk","Perfumes",14000,"choco-set");
+one("64 Karat perfume 100ml","Perfumes",8000,"64k");
+one("Storm body spray + Be Tres melon","Perfumes",7500,"storm");
+one("Riggs spray, Bakkarat, Vanilla mist + Tag roll-on","Perfumes",13200,"riggs");
+const get=n=>P.find(p=>p.n===n),old=n=>{const p=get(n);p.h=p.x=1;p.p=0;return p};
+[["Poedagar teal day-date watch",29000],["Rose-brown square dial watch",16000],["Rinnandy blue chronograph-style watch",11000],["Ouki clear and white watch",9000],["Navy strap Arabic quartz watch",8000],["QiQi-Jinrui smart watch",16000]].forEach(([n,v])=>get(n).p=v);
+get("QiQi-Jinrui smart watch").i=img("smart");
+group("SABR watch","Classic",8000,[["Black and white Arabic",old("SABR black & white Arabic watch")],["Black Roman","s-black"],["Green Roman","s-green"],["Gold",old("SABR orange Arabic watch")]]);
+P[P.length-1].p=9200;
+group("Gemius Army watch","Sport",5000,[["Black",old("Gemius Army black watch")],["Navy",old("Gemius navy watch")]]);
+group("Skeleton sport watch","Sport",9500,[["Blue","k-blue"],["Red","k-red"],["Green","k-green"],["White","k-white"],["Black","k-black"]],"","k-all");
+one("Black and silver sport watch","Sport",9500,"oval");
+one("Armaf Yum Yum perfume","Perfumes",8500,"yum");
+group("Ashantee perfume","Perfumes",6000,[["Floral","a-floral"],["Intense Elixir","a-intense"],["Far Away","a-away"]],"","a-all");
+group("Mosuf perfume 25ml","Perfumes",5000,[["Red","m-red"],["Ramadi","m-grey"],["Wardi","m-pink"]],"","m-all");
+group("24K perfume 100ml","Perfumes",6000,[["Pour Homme","k24-black"],["Rouge","k24-red"],["White","k24-white"]],"","k24-all");
+one("24 Heures perfume 100ml","Perfumes",6000,"heures");
+one("Emergency perfume 100ml","Perfumes",4500,"emergency");
+one("MY HER perfume 25ml","Perfumes",6500,"myher");
+one("Confetti body spray","Perfumes",5000,"confetti");
+old("Confetti body spray");
+group("Confetti body spray","Perfumes",5000,[["Dear", "c-dear"], ["Coral", "c-coral"], ["Live", "c-live"], ["Maple", "c-maple"], ["Secret", "c-secret"], ["You", "c-you"], ["Pretty", "c-pretty"], ["Wish", "c-wish"], ["Nude", "c-nude"], ["Gorgeous", "c-gorgeous"], ["Joy", "c-joy"], ["Chocolate", "c-chocolate"]],"250ml perfumed deodorant body spray.","c-all");
+window.show=i=>{i=+i;const p=P[i],picks=p.g===undefined?[]:P.map((x,k)=>k).filter(k=>P[k].g===p.g);
+$("view").innerHTML=`${pic(p)}<h2>${p.t||p.n}</h2><h2>${money(p.p)}</h2>${p.d?`<p>${p.d}</p>`:""}${picks.length?`<p>Choose design: <strong>${p.label}</strong></p><div class="picks">${picks.map(k=>`<button data-pick="${k}" aria-label="${P[k].label}" aria-pressed="${k===i}"><img src="${P[k].i}" alt=""></button>`).join("")}</div>`:""}<p><button data-add="${i}">Add to cart</button> <button class="sun" data-close="1">Close</button></p>`;
+$("view").showModal()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(b)show(b.dataset.pick)});
+draw();
+})();

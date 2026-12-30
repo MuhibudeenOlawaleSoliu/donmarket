@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Don Market is a simple online shop for watches, perfumes, wrist beads and waist beads. Visitors filter products, add them to a cart and send the order on WhatsApp. A bright market-stall look in green and yellow with a beaded stripe.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" type="image/png" href="images/logo.png"><link rel="apple-touch-icon" href="images/logo.png">
 </head>
 <body>
-<div id="gate"><div class="card"><div class="side"><img class="glogo" src="logo-white.png" alt=""><span class="big">⌚ 🕶️ 📿</span><h2>Don Market</h2><p>Watches, scents and beads, ordered in minutes.</p></div>
+<div id="gate"><div class="card"><div class="side"><img class="glogo" src="images/logo-white.png" alt=""><span class="big">⌚ 🕶️ 📿</span><h2>Don Market</h2><p>Watches, scents and beads, ordered in minutes.</p></div>
 <div><h2>Create your account</h2><p>Sign up or log in with your Gmail to shop and place orders.</p><fieldset><legend>How should we address you?</legend><label><input type="radio" name="t" value="Mr">Mr</label><label><input type="radio" name="t" value="Mrs">Mrs</label><label><input type="radio" name="t" value="Miss">Miss</label></fieldset><button id="go"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" width="20" height="20" style="vertical-align:-4px;margin-right:10px">Continue with Google</button><p id="err" role="alert"></p><p>Use your Gmail account. No new password needed.</p></div></div></div>
-<header><span class="logo"><img src="logo-white.png" alt="">Don Market</span><nav><a href="#shop">Shop</a><a href="#how">How to order</a><a href="#about">About us</a><a href="#contact">Contact</a></nav><button id="gofav" aria-label="My favourites" style="margin-left:auto">❤️ <span id="favn">0</span></button><button id="out">Sign out</button><button class="sun" id="open">Cart (0)</button></header>
+<header><span class="logo"><img src="images/logo-white.png" alt="">Don Market</span><nav><a href="#shop">Shop</a><a href="#how">How to order</a><a href="#about">About us</a><a href="#contact">Contact</a></nav><button id="gofav" aria-label="My favourites" style="margin-left:auto">❤️ <span id="favn">0</span></button><button id="out">Sign out</button><button class="sun" id="open">Cart (0)</button></header>
 <main>
 <p id="hello"></p>
 <section class="hero"><div><h1>Watches, scents and beads, ordered in minutes.</h1>
@@ -38,6 +38,7 @@
 <footer>© 2026 Don Market</footer>
 <dialog id="view"></dialog><div id="toast" role="status"></div>
 <script src="app.js"></script>
+<script src="products.js"></script>
 <script src="ui.js"></script>
 <script src="search.js"></script>
 <script type="module" src="auth.js"></script>

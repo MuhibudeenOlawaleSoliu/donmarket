@@ -153,3 +153,15 @@ body.searching #fab{width:78px;height:78px;align-content:center;font-size:.8rem;
 #fab small{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#102A56;color:#fff;border-radius:99px;padding:2px 10px;font-size:.75rem}
 #addrbox{border-radius:20px}#addrbox button{margin:12px 8px 0 0}
 #deliver{width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px dashed var(--sun);border-radius:12px;margin-top:12px;white-space:pre-line}
+
+/* Profile photo and invite reward */
+.ava{overflow:hidden}.ava img{width:100%;height:100%;object-fit:cover}
+#invite{display:block;width:100%;margin:12px 0;text-align:left;border-radius:18px;background:linear-gradient(120deg,#D6B36A,#f3dca6);color:#102A56;padding:16px;font-size:1.05rem}
+#invbox{border-radius:24px;text-align:center}#invbox .gift{font-size:4rem;animation:pop 1.2s infinite}
+#invbox button{margin:12px 4px 0}
+.off{color:#1b7a43}
+
+.picks{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.picks button{width:64px;height:64px;padding:2px;border-radius:12px;background:var(--tile);border:2px solid var(--line)}
+.picks button[aria-pressed=true]{border-color:var(--green)}
+dialog .picks img{width:100%;height:100%;object-fit:cover;border-radius:8px}
